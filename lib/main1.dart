@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
             children: <Widget>[
               const CircleAvatar(
                 radius: 50,
-                backgroundImage: AssetImage('images/profile.jpeg'),
+                backgroundImage: AssetImage('images/image.png'),
               ),
               const SizedBox(height: 20),
               Text(
