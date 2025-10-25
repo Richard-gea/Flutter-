@@ -1,101 +1,184 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-
-void main() => runApp(const MyApp());
+import 'package:toastification/toastification.dart';
+// tostification
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Contact Page',
-      home: Scaffold(
-        backgroundColor: Colors.green,
-        appBar: AppBar(
-            backgroundColor: Colors.green,
-            title: Center(
-              child: Text(
-                'Contact Page',
-                style: GoogleFonts.pacifico(
-                  color: Colors.white,
-                  fontSize: 20,
-                ),
-              ),
-            )),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              const CircleAvatar(
-                radius: 50,
-                backgroundImage: AssetImage('images/image.png'),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                "Richard Geagea",
-                style: GoogleFonts.pacifico(
-                  fontSize: 24,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                "Flutter Developer",
-                style: GoogleFonts.openSans(
-                  fontSize: 16,
-                  color: Colors.white70,
-                  letterSpacing: 2.5,
-                ),
-              ),
-              Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  width: 300,
-                  margin:
-                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-                  padding: const EdgeInsets.all(10),
-                  child: Row(
-                    children: [
-                      Icon(Icons.phone, color: Colors.teal.shade700),
-                      const SizedBox(width: 20),
-                      Text(
-                        "+961 71 1234567",
-                        style: GoogleFonts.sourceSerif4(
-                          fontSize: 15,
-                          color: Colors.black87,
-                          decoration: TextDecoration.none,
-                        ),
-                      )
-                    ],
-                  )),
-              Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  width: 300,
-                  margin:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
-                  padding: const EdgeInsets.all(10),
-                  child: Row(
-                    children: [
-                      Icon(Icons.email, color: Colors.teal.shade700),
-                      const SizedBox(width: 20),
-                      Text(
-                        "richard@example.com",
-                        style: GoogleFonts.sourceSerif4(
-                          fontSize: 15,
-                          color: Colors.black87,
-                          decoration: TextDecoration.none,
-                        ),
-                      )
-                    ],
-                  ))
-            ],
-          ),
+      title: 'SnackBar Demo',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const MyHomePage(),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  void showSnackBar(
+    String message, {
+    Color backgroundColor = Colors.black87,
+    Duration duration = const Duration(seconds: 2),
+    SnackBarBehavior behavior = SnackBarBehavior.floating,
+  }) {
+    final snackBar = SnackBar(
+      content: Text(
+        message,
+        style: const TextStyle(color: Colors.white),
+      ),
+      backgroundColor: backgroundColor,
+      duration: duration,
+      behavior: behavior,
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('SnackBar Demo'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Basic SnackBar exactly like your snippet
+            ElevatedButton(
+              onPressed: () {
+                const snackdemo = SnackBar(
+                  content: Text('This is a SnackBar'),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(snackdemo);
+              },
+              child: const Text('Show Basic SnackBar'),
+            ),
+            const SizedBox(height: 20),
+            // Success-style SnackBar with custom background color
+            ElevatedButton(
+              onPressed: () {
+                showSnackBar(
+                  'Saved successfully!',
+                  backgroundColor: Colors.green,
+                  duration: const Duration(seconds: 3),
+                );
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+              child: const Text('Show Success SnackBar'),
+            ),
+
+            const SizedBox(height: 20),
+            // Toastification: success toast
+            ElevatedButton(
+              onPressed: () {
+                toastification.show(
+                  context: context,
+                  type: ToastificationType.success,
+                  style: ToastificationStyle.flat,
+                  title: const Text('Success'),
+                  description: const Text('Operation completed successfully.'),
+                  autoCloseDuration: const Duration(seconds: 3),
+                  alignment: Alignment.bottomCenter,
+                  showProgressBar: true,
+                  icon: const Icon(Icons.check_circle, color: Colors.white),
+                  backgroundColor: Colors.green.shade600,
+                );
+              },
+              child: const Text('Show Success Toast'),
+            ),
+
+            const SizedBox(height: 20),
+            // Toastification: error toast
+            ElevatedButton(
+              onPressed: () {
+                toastification.show(
+                  context: context,
+                  type: ToastificationType.error,
+                  title: const Text('Error'),
+                  description: const Text('Something went wrong.'),
+                  autoCloseDuration: const Duration(seconds: 4),
+                  alignment: Alignment.bottomCenter,
+                  showProgressBar: true,
+                  icon: const Icon(Icons.error_outline, color: Colors.white),
+                  backgroundColor: Colors.red.shade600,
+                );
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              child: const Text('Show Error Toast',
+                  style: TextStyle(color: Colors.white)),
+            ),
+
+            const SizedBox(height: 20),
+            // Toastification: info toast at top
+            ElevatedButton(
+              onPressed: () {
+                toastification.show(
+                  context: context,
+                  type: ToastificationType.info,
+                  title: const Text('Heads up'),
+                  description: const Text('This is an informational message.'),
+                  autoCloseDuration: const Duration(seconds: 3),
+                  alignment: Alignment.center,
+                  style: ToastificationStyle.fillColored,
+                  icon: const Icon(Icons.info_outline, color: Colors.white),
+                );
+              },
+              child: const Text('Show Info Toast (Top)'),
+            ),
+
+            const SizedBox(height: 20),
+            // Toastification: simple message, 2s, with icon
+            ElevatedButton(
+              onPressed: () {
+                toastification.show(
+                  context: context,
+                  title: const Text('This is a toastification message'),
+                  autoCloseDuration: const Duration(seconds: 2),
+                  icon: const Icon(Icons.check_circle_outline),
+                );
+              },
+              child: const Text('Show Simple Toastification (2s)'),
+            ),
+
+            const SizedBox(height: 20),
+            // Toastification: full options per request
+            ElevatedButton(
+              onPressed: () {
+                toastification.show(
+                  context: context,
+                  title: const Text('Toastification'),
+                  description: const Text('Description of the toast message.'),
+                  autoCloseDuration: const Duration(seconds: 2),
+                  alignment: Alignment.center,
+                  showProgressBar: true,
+                  pauseOnHover: true,
+                  closeOnClick: true,
+                  dragToClose: true,
+                  // Always show a close button
+                  closeButtonShowType: CloseButtonShowType.always,
+                  // Explicit check icon
+                  icon: const Icon(Icons.check),
+                  // Optional: choose a style/type to make it look nice
+                  type: ToastificationType.success,
+                  style: ToastificationStyle.flat,
+                );
+              },
+              child: const Text('Show Full Toastification (center + options)'),
+            ),
+          ],
         ),
       ),
     );
