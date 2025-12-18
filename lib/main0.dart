@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:toastification/toastification.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,50 +10,75 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Checkbox Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return ToastificationWrapper(
+      child: MaterialApp(
+        title: 'Toastification Demo',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const MyHomePage(),
       ),
-      home: const MyHomePage(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
+class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  bool? isChecked = false;
+  void _showToast(BuildContext context, ToastificationType type, String title) {
+    toastification.show(
+      context: context,
+      type: type,
+      style: ToastificationStyle.flat,
+      autoCloseDuration: const Duration(seconds: 4),
+      title: Text(title),
+      description: const Text('This is a sample toast message.'),
+      alignment: Alignment.topRight,
+      animationDuration: const Duration(milliseconds: 300),
+      icon: const Icon(Icons.check),
+      showIcon: true,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      borderRadius: BorderRadius.circular(12),
+      showProgressBar: true,
+      closeOnClick: true, // tap anywhere to close
+      pauseOnHover: true,
+      dragToClose: true,
+      applyBlurEffect: true,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkbox Demo'),
+        title: const Text(
+          'Flutter Toast',
+          style: TextStyle(fontSize: 24),
+        ),
+        centerTitle: true,
       ),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Checkbox(
-              checkColor: Colors.white,
-              activeColor: Colors.pink,
-              tristate: true,
-              value: isChecked,
-              onChanged: (bool? newValue) {
-                setState(() {
-                  isChecked = newValue;
-                });
-              },
+            ElevatedButton(
+              onPressed: () =>
+                  _showToast(context, ToastificationType.success, 'Success!'),
+              child: const Text('Show Success Toast'),
             ),
-            Text(
-              'Checkbox is ${isChecked == null ? "indeterminate" : isChecked! ? "checked" : "unchecked"}',
-              style: const TextStyle(fontSize: 16),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () =>
+                  _showToast(context, ToastificationType.error, 'Error!'),
+              child: const Text('Show Error Toast'),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () =>
+                  _showToast(context, ToastificationType.info, 'Info!'),
+              child: const Text('Show Info Toast'),
             ),
           ],
         ),
